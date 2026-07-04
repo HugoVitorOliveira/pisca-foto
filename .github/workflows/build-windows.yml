@@ -1,0 +1,36 @@
+name: build-windows
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Run tests
+        run: |
+          pip install pytest
+          pytest -v
+
+      - name: Build exe
+        run: |
+          pyinstaller --noconfirm --windowed --onefile --name pisca-foto pisca_foto/__main__.py
+
+      - name: Upload exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pisca-foto-exe
+          path: dist/pisca-foto.exe
