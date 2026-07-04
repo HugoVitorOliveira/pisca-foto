@@ -50,8 +50,8 @@ class AppController:
             self._root.after_cancel,
             self._do_flash,
         )
-        self._icon = build_icon(self)
         self._enabled = self._config.iniciar_ativo
+        self._icon = build_icon(self)
 
     # --- provider used by flasher and scheduler ---
     def _get_config(self):
